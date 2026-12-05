@@ -1,5 +1,11 @@
 # OpalRig
 
+> **Experimental.** OpalRig has been validated against reference test
+> vectors and mock pools on a CPU OpenCL runtime, but it has **not yet been
+> tested on real GPUs or live pools**. Run `opalrig --self-test` on your rig
+> first, and watch for rejected shares before relying on it. No dev fee is
+> charged.
+
 A multi-algorithm OpenCL GPU miner in the spirit of WildRig-Multi: one binary,
 one command-line, many algorithms. Each algorithm is a plug-in, so adding
 another one does not touch the core.
@@ -187,3 +193,8 @@ checks the structure of Quantus and Pearl submissions.
 Algorithm sources: pearl-research-labs/pearl (ISC; the fixture in
 `src/algos/pearl_fixture.h` comes from it), handshake-org/hsd,
 ergoplatform/ergo, Quantus-Network/chain and qp-poseidon.
+
+## License
+
+MIT, see `LICENSE`. `src/algos/pearl_fixture.h` is test data from
+pearl-research-labs/pearl (ISC).
