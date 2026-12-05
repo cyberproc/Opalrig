@@ -29,6 +29,7 @@ struct DeviceInfo {
   uint64_t global_mem = 0, max_alloc = 0, local_mem = 0;
   uint32_t compute_units = 0;
   size_t max_wg_size = 0;
+  int pci_bus = -1;  // PCI bus number when the driver reports it (NV/AMD/KHR extensions)
   bool is_gpu() const { return (type & CL_DEVICE_TYPE_GPU) || (type & CL_DEVICE_TYPE_ACCELERATOR); }
   bool is_nvidia() const;
   bool is_amd() const;

@@ -1,0 +1,94 @@
+[
+  {
+    "name": "opalrig-hns",
+    "isFavorite": false,
+    "items": [
+      {
+        "coin": "HNS",
+        "pool_ssl": false,
+        "wal_id": 0,
+        "dpool_ssl": false,
+        "miner": "custom",
+        "miner_alt": "opalrig",
+        "miner_config": {
+          "url": "stratum+tcp://POOL_HOST:PORT",
+          "algo": "hns",
+          "miner": "opalrig",
+          "template": "%WAL%.%WORKER_NAME%",
+          "install_url": "https://github.com/cyberproc/Opalrig/releases/download/v0.1.0/opalrig-0.1.0.tar.gz",
+          "user_config": ""
+        },
+        "pool_geo": []
+      }
+    ]
+  },
+  {
+    "name": "opalrig-ergo",
+    "isFavorite": false,
+    "items": [
+      {
+        "coin": "ERG",
+        "pool_ssl": false,
+        "wal_id": 0,
+        "dpool_ssl": false,
+        "miner": "custom",
+        "miner_alt": "opalrig",
+        "miner_config": {
+          "url": "stratum+tcp://POOL_HOST:PORT",
+          "algo": "autolykos2",
+          "miner": "opalrig",
+          "template": "%WAL%.%WORKER_NAME%",
+          "install_url": "https://github.com/cyberproc/Opalrig/releases/download/v0.1.0/opalrig-0.1.0.tar.gz",
+          "user_config": ""
+        },
+        "pool_geo": []
+      }
+    ]
+  },
+  {
+    "name": "opalrig-quantus",
+    "isFavorite": false,
+    "items": [
+      {
+        "coin": "QTC",
+        "pool_ssl": false,
+        "wal_id": 0,
+        "dpool_ssl": false,
+        "miner": "custom",
+        "miner_alt": "opalrig",
+        "miner_config": {
+          "url": "stratum+tcp://POOL_HOST:PORT",
+          "algo": "quantus",
+          "miner": "opalrig",
+          "template": "%WAL%.%WORKER_NAME%",
+          "install_url": "https://github.com/cyberproc/Opalrig/releases/download/v0.1.0/opalrig-0.1.0.tar.gz",
+          "user_config": ""
+        },
+        "pool_geo": []
+      }
+    ]
+  },
+  {
+    "name": "opalrig-pearl-gateway",
+    "isFavorite": false,
+    "items": [
+      {
+        "coin": "PRL",
+        "pool_ssl": false,
+        "wal_id": 0,
+        "dpool_ssl": false,
+        "miner": "custom",
+        "miner_alt": "opalrig",
+        "miner_config": {
+          "url": "pearl+tcp://127.0.0.1:8337",
+          "algo": "pearl",
+          "miner": "opalrig",
+          "template": "",
+          "install_url": "https://github.com/cyberproc/Opalrig/releases/download/v0.1.0/opalrig-0.1.0.tar.gz",
+          "user_config": ""
+        },
+        "pool_geo": []
+      }
+    ]
+  }
+]

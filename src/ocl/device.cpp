@@ -37,6 +37,26 @@ bool DeviceInfo::is_amd() const {
   return vendor.find("Advanced Micro Devices") != std::string::npos || vendor.find("AMD") != std::string::npos;
 }
 
+// PCI bus number via cl_khr_pci_bus_info, NVIDIA or AMD vendor queries.
+static int query_pci_bus(cl_device_id id, const std::string& ext) {
+  if (ext.find("cl_khr_pci_bus_info") != std::string::npos) {
+    cl_uint info[4] = {};  // domain, bus, device, function
+    if (clGetDeviceInfo(id, 0x410F /* CL_DEVICE_PCI_BUS_INFO_KHR */, sizeof info, info, nullptr) == CL_SUCCESS)
+      return (int)info[1];
+  }
+  if (ext.find("cl_nv_device_attribute_query") != std::string::npos) {
+    cl_uint bus = 0;
+    if (clGetDeviceInfo(id, 0x4008 /* CL_DEVICE_PCI_BUS_ID_NV */, sizeof bus, &bus, nullptr) == CL_SUCCESS) return (int)bus;
+  }
+  if (ext.find("cl_amd_device_attribute_query") != std::string::npos) {
+    unsigned char topo[24] = {};  // cl_device_topology_amd: type(4) unused(17) bus device function
+    if (clGetDeviceInfo(id, 0x4037 /* CL_DEVICE_TOPOLOGY_AMD */, sizeof topo, topo, nullptr) == CL_SUCCESS &&
+        topo[0] == 1 /* CL_DEVICE_TOPOLOGY_TYPE_PCIE_AMD */)
+      return topo[21];
+  }
+  return -1;
+}
+
 std::vector<DeviceInfo> list_devices() {
   cl_uint np = 0;
   cl_int err = clGetPlatformIDs(0, nullptr, &np);
@@ -73,6 +93,7 @@ std::vector<DeviceInfo> list_devices() {
       d.local_mem = dev_val<cl_ulong>(id, CL_DEVICE_LOCAL_MEM_SIZE);
       d.compute_units = dev_val<cl_uint>(id, CL_DEVICE_MAX_COMPUTE_UNITS);
       d.max_wg_size = dev_val<size_t>(id, CL_DEVICE_MAX_WORK_GROUP_SIZE);
+      d.pci_bus = query_pci_bus(id, d.extensions);
       out.push_back(d);
     }
   }

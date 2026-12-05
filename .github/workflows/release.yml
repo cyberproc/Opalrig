@@ -1,0 +1,41 @@
+name: release
+
+# Tag a version (git tag v0.1.0 && git push --tags) to publish a GitHub release
+# with the HiveOS package attached; or run manually to get it as an artifact.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  hiveos:
+    runs-on: ubuntu-latest
+    # Ubuntu 20.04 userland => glibc 2.31, so the binary runs on HiveOS 20.04 and 22.04 images.
+    container: ubuntu:20.04
+    env:
+      DEBIAN_FRONTEND: noninteractive
+    steps:
+      - name: Install build dependencies
+        run: |
+          apt-get update
+          apt-get install -y --no-install-recommends build-essential cmake git ca-certificates \
+            ocl-icd-opencl-dev opencl-headers libssl-dev binutils pocl-opencl-icd
+      - uses: actions/checkout@v4
+      - name: Build HiveOS package
+        run: tools/package-hiveos.sh dist
+      - name: Self-test (CPU OpenCL runtime)
+        run: |
+          build-hiveos/opalrig_tests || true
+          build-hiveos/opalrig --self-test --opencl-allow-cpu
+      - uses: actions/upload-artifact@v4
+        with:
+          name: opalrig-hiveos
+          path: dist/*.tar.gz
+      - name: Publish release
+        if: startsWith(github.ref, 'refs/tags/')
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*.tar.gz

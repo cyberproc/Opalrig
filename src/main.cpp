@@ -68,9 +68,10 @@ static int list_devices() {
     return 1;
   }
   for (auto& d : devs)
-    std::printf("#%d  %-40s %s  %u CUs  %.1f GiB (max alloc %.1f GiB)  [%s] %s\n", d.index, d.name.c_str(),
-                d.is_gpu() ? "GPU" : "CPU", d.compute_units, d.global_mem / 1073741824.0, d.max_alloc / 1073741824.0,
-                d.platform_name.c_str(), d.driver_version.c_str());
+    std::printf("#%d  %-40s %s  bus %s  %u CUs  %.1f GiB (max alloc %.1f GiB)  [%s] %s\n", d.index, d.name.c_str(),
+                d.is_gpu() ? "GPU" : "CPU", d.pci_bus < 0 ? "--" : (std::to_string(d.pci_bus)).c_str(), d.compute_units,
+                d.global_mem / 1073741824.0, d.max_alloc / 1073741824.0, d.platform_name.c_str(),
+                d.driver_version.c_str());
   return 0;
 }
 

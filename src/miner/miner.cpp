@@ -220,6 +220,7 @@ std::string Miner::summary_json() {
     Json g = Json::object();
     g.set("index", s->info.index);
     g.set("name", s->info.name);
+    g.set("bus", s->info.pci_bus);
     g.set("hashrate", s->meter.rate(60));
     g.set("found", s->found.load());
     g.set("alive", s->alive.load());

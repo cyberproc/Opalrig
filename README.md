@@ -53,6 +53,37 @@ for the full list.
 `-i` sets the global work size to `2^i` work items per kernel launch. For
 Pearl it is the number of tiles per launch × 8.
 
+### HiveOS
+
+OpalRig ships as a HiveOS **custom miner** package, `opalrig-<version>.tar.gz`.
+It contains the binary and the `h-manifest.conf`, `h-config.sh`, `h-run.sh` and
+`h-stats.sh` scripts from `hiveos/`.
+
+* **Get the package.**
+  * Push a tag (`git tag v0.1.0 && git push --tags`). The `release` GitHub
+    Actions workflow builds it inside Ubuntu 20.04 and attaches it to a GitHub
+    release.
+  * Or run `tools/package-hiveos.sh` on a machine whose glibc is no newer than
+    the rig's. Ubuntu 20.04 has glibc 2.31; the script refuses to package a
+    binary that needs a newer one.
+* **The download URL must be public.** HiveOS downloads `install_url` without
+  credentials, so the release must be in a public repo or hosted somewhere
+  public.
+* **Flight sheet.** Choose miner *Custom*, then set:
+  * Installation URL: the release asset URL.
+  * Hash algorithm: `hns`, `autolykos2`, `quantus` or `pearl`.
+  * Wallet and worker template: `%WAL%.%WORKER_NAME%`.
+  * Pool URL: `host:port` or a full `stratum+tcp://` URL. List several,
+    separated by spaces, for failover.
+  * Extra config arguments: any OpalRig options, e.g. `-i 24 -d 0,1`.
+* **Import instead.** `hiveos/flightsheets.json` has copy-paste examples for
+  each algorithm. Replace `POOL_HOST:PORT` and the `install_url`.
+* **Stats.** The dashboard shows per-GPU hashrate, accepted/rejected shares,
+  and temperature and fan speed matched by PCI bus. They come from OpalRig's
+  API on port 4068.
+* **Pearl** needs `pearl-gateway` running on the rig (`pearl+tcp://127.0.0.1:8337`).
+  Direct connections to Pearl pools are not supported yet.
+
 ### Algorithm parameters (`--algo-param key=value`)
 
 | Key                | Default        | Meaning |
