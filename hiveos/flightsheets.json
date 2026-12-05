@@ -12,10 +12,10 @@
         "miner_alt": "opalrig",
         "miner_config": {
           "url": "stratum+tcp://POOL_HOST:PORT",
-          "algo": "hns",
+          "algo": "bl2bsha3",
           "miner": "opalrig",
           "template": "%WAL%.%WORKER_NAME%",
-          "install_url": "https://github.com/cyberproc/Opalrig/releases/download/v0.1.0/opalrig-0.1.0.tar.gz",
+          "install_url": "https://github.com/cyberproc/Opalrig/releases/download/v0.1.1/opalrig-0.1.1.tar.gz",
           "user_config": ""
         },
         "pool_geo": []
@@ -38,7 +38,7 @@
           "algo": "autolykos2",
           "miner": "opalrig",
           "template": "%WAL%.%WORKER_NAME%",
-          "install_url": "https://github.com/cyberproc/Opalrig/releases/download/v0.1.0/opalrig-0.1.0.tar.gz",
+          "install_url": "https://github.com/cyberproc/Opalrig/releases/download/v0.1.1/opalrig-0.1.1.tar.gz",
           "user_config": ""
         },
         "pool_geo": []
@@ -61,7 +61,7 @@
           "algo": "quantus",
           "miner": "opalrig",
           "template": "%WAL%.%WORKER_NAME%",
-          "install_url": "https://github.com/cyberproc/Opalrig/releases/download/v0.1.0/opalrig-0.1.0.tar.gz",
+          "install_url": "https://github.com/cyberproc/Opalrig/releases/download/v0.1.1/opalrig-0.1.1.tar.gz",
           "user_config": ""
         },
         "pool_geo": []
@@ -84,7 +84,7 @@
           "algo": "pearl",
           "miner": "opalrig",
           "template": "",
-          "install_url": "https://github.com/cyberproc/Opalrig/releases/download/v0.1.0/opalrig-0.1.0.tar.gz",
+          "install_url": "https://github.com/cyberproc/Opalrig/releases/download/v0.1.1/opalrig-0.1.1.tar.gz",
           "user_config": ""
         },
         "pool_geo": []

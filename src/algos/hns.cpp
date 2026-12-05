@@ -323,7 +323,7 @@ bool hns_self_test(const ocl::DeviceInfo* dev, std::string& rep) {
 AlgorithmInfo* make_hns() {
   auto* a = new AlgorithmInfo;
   a->name = "hns";
-  a->aliases = {"handshake", "blake2bsha3"};
+  a->aliases = {"handshake", "blake2bsha3", "bl2bsha3"};  // bl2bsha3: HiveOS name
   a->coin = "HNS";
   a->description = "Handshake BLAKE2b+SHA3";
   a->unit = "H/s";
