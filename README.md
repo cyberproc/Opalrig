@@ -194,6 +194,22 @@ Algorithm sources: pearl-research-labs/pearl (ISC; the fixture in
 `src/algos/pearl_fixture.h` comes from it), handshake-org/hsd,
 ergoplatform/ergo, Quantus-Network/chain and qp-poseidon.
 
+## Disclaimer
+
+OpalRig is experimental software provided "as is", without warranty of any
+kind (see `LICENSE`). Use it at your own risk. The authors are not responsible
+for:
+
+- damage to hardware, including from overclocking, heat or continuous operation;
+- lost earnings, rejected or invalid shares, missed blocks, or pool penalties;
+- electricity costs, or mining that turns out to be unprofitable;
+- compliance with local laws, tax obligations, or electricity and hosting rules
+  where you run it.
+
+Nothing in this project is financial or investment advice. Mining software is
+often flagged by antivirus tools; only download OpalRig from this repository's
+official releases.
+
 ## License
 
 MIT, see `LICENSE`. `src/algos/pearl_fixture.h` is test data from
